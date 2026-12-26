@@ -1,0 +1,38 @@
+name: QEMU-PS4 Build
+
+on:
+workflow_dispatch:
+push:
+branches:
+- main
+
+permissions:
+contents: read
+
+jobs:
+bootstrap:
+name: Verify QEMU-PS4 Project
+runs-on: ubuntu-latest
+
+steps:
+  - name: Checkout repository
+    uses: actions/checkout@v4
+
+  - name: Verify project
+    run: |
+      echo "QEMU-PS4"
+      echo "Checking repository structure..."
+      test -f README.md
+      echo "Repository verification successful!"
+
+  - name: Generate build report
+    run: |
+      mkdir -p build
+      echo "QEMU-PS4 Bootstrap" > build/report.txt
+      echo "Workflow detected successfully" >> build/report.txt
+
+  - name: Upload report
+    uses: actions/upload-artifact@v4
+    with:
+      name: QEMU-PS4-Build-Report
+      path: build/report.txt
