@@ -1,1 +1,41 @@
+name: QEMU-PS4 Build
 
+on:
+workflow_dispatch:
+push:
+branches:
+- main
+
+jobs:
+bootstrap:
+runs-on: ubuntu-22.04
+
+steps:
+  - name: Download repository
+    uses: actions/checkout@v4
+
+  - name: Install dependencies
+    run: |
+      sudo apt-get update
+      sudo apt-get install -y clang lld make
+
+  - name: Check project
+    run: |
+      echo "QEMU-PS4 Bootstrap"
+      echo "Checking source files..."
+
+      test -f README.md
+
+      echo "Repository check successful"
+
+  - name: Build report
+    run: |
+      mkdir -p build
+      echo "QEMU-PS4 build environment prepared" \
+        > build/report.txt
+
+  - name: Upload report
+    uses: actions/upload-artifact@v4
+    with:
+      name: QEMU-PS4-Build-Report
+      path: build/report.txt
